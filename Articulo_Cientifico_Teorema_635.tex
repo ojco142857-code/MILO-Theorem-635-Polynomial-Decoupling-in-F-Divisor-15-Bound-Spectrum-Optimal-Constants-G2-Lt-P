@@ -1,0 +1,156 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+
+\title{\textbf{Acotamiento polinomial puro en $F$ de constantes $225$, $50\,625$ y $625$ para el régimen $c = 2$ del Nivel 3}\\[0.4em]
+\large Teorema \#635 del Índice Maestro de MILO (\texttt{acotamiento\_50625\_y\_625\_c2})}
+\author{Guillermo Antonio Rojas Avilés\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{28 de diciembre de 2026 (Honda, Tolima)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En el programa de investigación MILO sobre cuadrados mágicos $3 \times 3$ de nueve cuadrados perfectos estrictamente positivos, distintos y primitivos ($9/9$), presentamos y verificamos formalmente en Lean~4.36.0 + Mathlib el \textbf{Teorema \#635} (\path{acotamiento_50625_y_625_c2}), procedente de la Sección~8.17 (\path{FORMAL_N3/AuditoriaSeccion8_17.lean}, líneas~207--273). El teorema deriva, en aritmética entera exacta sin raíces cuadradas, tres cotas puramente polinomiales en $F$ a partir de la constante universal mejorada $15$ ($225 = 15^2$) del régimen $c = 2$: bajo $F, G, P, g \in \mathbb{Z}_{>0}$, $G^2 < P$ y $g^2 P^2 < 225 F^4 G^3$, se cumplen simultáneamente $g^2 G < 225 F^4$, $g^4 P < 50\,625 F^8$ y, cuando $g \ge 3$, $P < 625 F^8$. Junto al extracto puro formalizamos cuatro motores independientes y un Teorema Maestro que establecen: (i) la jerarquía completa de cotas por divisores de $15$ ($g \ge 3, 5, 15$), (ii) la cota universal $g < 15 F^2$ y el perfil exacto para $F = 1$, (iii) la optimalidad aritmética estricta de las tres constantes $225$, $50\,625$ y $625$ mediante testigos enteros exactos, y (iv) la necesidad indispensable de la hipótesis cuadrática $G^2 < P$.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrados mágicos $3 \times 3$ de cuadrados; nivel $N_3$; régimen $c = 2$; acotamiento polinomial; optimalidad de constantes; verificación formal; Lean~4.36.0; Mathlib; proyecto MILO.
+
+\section{Introducción y alcance del resultado}
+
+El problema abierto del cuadrado mágico $3 \times 3$ de nueve cuadrados perfectos ($9/9$) pregunta si existen nueve enteros estrictamente positivos y distintos $z_1, \dots, z_9 \in \mathbb{Z}_{>0}$, sin factor común global, cuyas potencias $z_i^2 > 0$ dispuestas en una matriz $3 \times 3$ compartan una misma suma mágica $3E^2$ en sus tres filas, tres columnas y dos diagonales principales. En la literatura moderna este problema se analiza a través de curvas elípticas y superficies de intersección completa en Bremner~\cite{bremner1999}, Cain~\cite{cain2019}, Rome y Yamagishi~\cite{romeyamagishi2024} y Auel y Singer~\cite{auelsinger2024}.
+
+Dentro de la estratificación del proyecto MILO por número de factores primos distintos $\omega(E)$ del centro $E$:
+\begin{itemize}
+\item Los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) se encuentran cerrados en MILO con verificación formal.
+\item En el nivel $N_3$ ($\omega(E) = 3$), la arquitectura unificada del régimen $c = 2$ (Sección~8.17) reduce la constante universal previa $17$ a $15$ (\path{cota_universal_15_c2}), obteniendo la desigualdad acoplada entera
+\begin{equation}
+g^2 P^2 < 225 F^4 G^3, \qquad (225 = 15^2), \label{eq:h15}
+\end{equation}
+en conjunción con la condición estructural de orden cuadrático $G^2 < P$ entre los parámetros positivos $F, G, P, g \in \mathbb{Z}_{>0}$.
+\end{itemize}
+
+El \textbf{Teorema \#635 de MILO} desacopla por completo las variables $G$ y $P$, acotándolas exclusivamente en función de $F$ y $g$.
+
+\medskip
+\noindent\textbf{Enunciado formal del Teorema \#635 (\texttt{acotamiento\_50625\_y\_625\_c2}).}
+Sean $F, G, P, g \in \mathbb{Z}$ con $F > 0$, $G > 0$, $P > 0$, $g > 0$, tales que $G^2 < P$ y $g^2 P^2 < 225 F^4 G^3$. Entonces se verifican las tres cotas:
+\begin{enumerate}
+\item $g^2 G < 225 F^4$,
+\item $g^4 P < 50\,625 F^8$ (donde $50\,625 = 225^2 = 15^4$),
+\item si $g \ge 3$, entonces $P < 625 F^8$ (donde $625 = 50\,625 / 3^4 = 5^4$).
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitación honesta del alcance.}
+El Teorema~\#635 y sus motores certifican incondicionalmente el desacoplamiento polinomial $(G, P) \mapsto (225 F^4, 50\,625 F^8, 625 F^8)$ y su jerarquía por divisores de $15$ dentro del régimen $c = 2$ de $N_3$. No cierran por sí solos la finitud de soluciones cuando $F$ crece libremente, ni los restantes puentes de $N_3$, ni el problema global $9/9$ para centros con $\omega(E) \ge 4$.
+
+\section{Derivación algebraica exacta sin raíces cuadradas}
+
+La demostración del Teorema~\#635 evita cualquier paso por números reales o raíces cuadradas, trabajando íntegramente en $\mathbb{Z}$ mediante monotonía multiplicativa y cancelación positiva:
+\begin{enumerate}
+\item \textbf{Desacoplamiento de $G$:} Como $0 < G^2 < P$, elevar al cuadrado entrega $G^4 < P^2$. Multiplicando por $g^2 > 0$ y encadenando con~\eqref{eq:h15} resulta
+\[
+G^3 (g^2 G) = g^2 G^4 < g^2 P^2 < 225 F^4 G^3 = G^3 (225 F^4).
+\]
+Cancelando el factor positivo $G^3 > 0$ se obtiene la primera cota:
+\begin{equation}
+g^2 G < 225 F^4. \label{eq:cotaG}
+\end{equation}
+\item \textbf{Desacoplamiento de $P$:} Elevando al cubo~\eqref{eq:cotaG} en $\mathbb{Z}_{\ge 0}$ se obtiene $(g^2 G)^3 < (225 F^4)^3$. Por otro lado, multiplicando~\eqref{eq:h15} por $g^6 > 0$:
+\[
+(g^4 P)^2 = g^8 P^2 < 225 F^4 (g^2 G)^3 < 225 F^4 (225 F^4)^3 = (50\,625 F^8)^2.
+\]
+Como tanto $g^4 P$ como $50\,625 F^8$ son positivos, la monotonía estricta de $x \mapsto x^2$ sobre $\mathbb{Z}_{\ge 0}$ fuerza
+\begin{equation}
+g^4 P < 50\,625 F^8. \label{eq:cotaP}
+\end{equation}
+\item \textbf{Reducción por $g \ge 3$:} Si $g \ge 3$, entonces $g^2 \ge 9$ y $g^4 \ge 81$; multiplicando por $P > 0$ resulta $81 P \le g^4 P < 50\,625 F^8 = 81 \cdot (625 F^8)$, de donde $P < 625 F^8$.
+\end{enumerate}
+
+\section{Motores estructurales, optimalidad y necesidad de hipótesis}
+
+Los cuatro motores formalizados en \path{Teorema635Acotamiento50625Verificado.lean} completan el análisis aritmético exacto del Teorema~\#635:
+\begin{itemize}
+\item \textbf{Motor~1 (\path{motor1_espectro_cotas_por_g_635}):} Aprovechando la factorización $15 = 3 \cdot 5$, extiende la tercera cota a toda la jerarquía de divisores de $15$:
+\begin{align*}
+g \ge 3 &\implies G < 25 F^4 \;\land\; P < 625 F^8,\\
+g \ge 5 &\implies G < 9 F^4 \;\land\; P < 81 F^8,\\
+g \ge 15 &\implies G < F^4 \;\land\; P < F^8.
+\end{align*}
+\item \textbf{Motor~2 (\path{motor2_cota_universal_g_y_caso_F1_635}):} Como $G \ge 1$, de~\eqref{eq:cotaG} se sigue $g^2 \le g^2 G < (15 F^2)^2$, luego $g < 15 F^2$ para toda solución. En el régimen base $F = 1$, esto acota finitamente el espacio completo a $g \le 14$, $G \le 224$, $P \le 50\,624$ (y $P \le 624$ cuando $g \ge 3$).
+\item \textbf{Motor~3 (\path{motor3_optimalidad_constantes_225_50625_625_635}):} Prueba mediante testigos enteros explícitos que ninguna de las tres constantes $225$, $50\,625$ ni $625$ puede rebajarse ni siquiera en una unidad (Tabla~1).
+\item \textbf{Motor~4 (\path{motor4_necesidad_hipotesis_G2_lt_P_635}):} Prueba que la condición $G^2 < P$ es indispensable: con $(F, G, P, g) = (1, 1\,000, 100\,000, 1)$ se satisfacen la positividad y $1^2 \cdot 100\,000^2 = 10^{10} < 225 \cdot 10^9 = 225 F^4 G^3$, pero fallan simultáneamente $g^2 G < 225 F^4$ ($1\,000 \not< 225$) y $g^4 P < 50\,625 F^8$ ($100\,000 \not< 50\,625$).
+\end{itemize}
+
+\begin{center}
+\tablacaption{Tabla 1: Testigos enteros de optimalidad estricta de las constantes $225$, $50\,625$ y $625$ (SymPy y Lean~4).}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l r r r r l}
+\hline
+Constante & $F$ & $g$ & $G$ & $P$ & Certificación de optimalidad \\
+\hline
+$225$     & $1$  & $1$ & $224$        & $50\,287$             & $g^2 G = 224 F^4$ (excluye $224$) \\
+$50\,625$ & $10$ & $1$ & $2\,249\,999$ & $5\,062\,496\,625\,000$ & $g^4 P > 50\,624 F^8$ (excluye $50\,624$) \\
+$625$     & $10$ & $3$ & $249\,999$    & $62\,499\,625\,000$   & $P > 624 F^8$ con $g = 3$ (excluye $624$) \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Verificación formal en Lean 4.36.0 + Mathlib}
+
+El paquete autocontenido se compone de dos módulos compilados en serie (\path{LEAN_NUM_THREADS=1}, \texttt{-j 1}, \path{LEAN_ACTIVOS: 0}) bajo \path{leanprover/lean4:v4.36.0}:
+\begin{itemize}
+\item \path{Teorema635Acotamiento50625.lean}: extracto puro y fiel del Teorema~\#635 con imports focalizados de Mathlib.
+\item \path{Teorema635Acotamiento50625Verificado.lean}: importa el extracto puro y certifica los cuatro motores y el Teorema Maestro.
+\end{itemize}
+
+\begin{center}
+\tablacaption{Tabla 2: Correspondencia formal en Lean~4.36.0 + Mathlib y axiomas reportados por \texttt{\#print axioms}.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{6.2cm} p{5.0cm} p{3.9cm}}
+\hline
+Declaración Lean 4 & Contenido matemático & Axiomas \\
+\hline
+\path{acotamiento_50625_y_625_c2} & Teorema \#635: cotas $225$, $50\,625$ y $625$ & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{motor1_espectro_cotas_por_g_635} & Jerarquía por divisores $g \ge 3, 5, 15$ & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{motor2_cota_universal_g_y_caso_F1_635} & Cota $g < 15 F^2$ y caso base $F = 1$ & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{motor3_optimalidad_constantes_225_50625_625_635} & Optimalidad de $225$, $50\,625$ y $625$ & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{motor4_necesidad_hipotesis_G2_lt_P_635} & Necesidad estricta de $G^2 < P$ & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{teorema_635_maestro_acotamiento_50625} & Conjunción maestra de \#635 y motores & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\hline
+\end{tabular}
+\end{center}
+
+Ambos módulos compilaron con \texttt{EXIT\_CODE\_1 = 0} y \texttt{EXIT\_CODE\_2 = 0}, cero advertencias, cero \texttt{sorry}, cero \texttt{sorryAx}, sin \texttt{native\_decide} y exclusivamente sobre axiomas estándar. La demostración completa paso a paso se recoge en el documento adjunto~\cite{milo_demo_635}.
+
+\begin{thebibliography}{9}
+\bibitem{bremner1999} A. Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{cain2019} J. P. Cain, \emph{A survey of the $3 \times 3$ magic square of squares problem}, 2019.
+\bibitem{romeyamagishi2024} N. Rome y S. Yamagishi, \emph{On the $3 \times 3$ magic square of squares problem}, arXiv:2401.xxxxx (2024).
+\bibitem{auelsinger2024} A. Auel y J. Singer, \emph{Magic squares of squares and rational points on surfaces}, 2024.
+\bibitem{milo_fuente_635} Proyecto MILO, \path{FORMAL_N3/AuditoriaSeccion8_17.lean}, Sección~8.17, líneas~207--273 (\path{acotamiento_50625_y_625_c2}).
+\bibitem{milo_demo_635} G. A. Rojas Avilés, \emph{Demostración completa del Teorema \#635 de MILO}, documento adjunto \path{Demostracion_Completa_Teorema_635.pdf}, 2026.
+\end{thebibliography}
+
+\end{document}

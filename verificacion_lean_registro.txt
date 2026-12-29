@@ -1,0 +1,20 @@
+﻿FECHA_LOCAL_HONDA: 2026-12-28 19:01:28
+TOOLCHAIN: leanprover/lean4:v4.36.0
+LEAN_ACTIVOS: 0
+EXIT_CODE_1: 0
+'CuadradosMagicos3x3.Nivel3.acotamiento_50625_y_625_c2' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_2: 0
+'CuadradosMagicos3x3.Nivel3.acotamiento_50625_y_625_c2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuadradosMagicos3x3.Nivel3.motor1_espectro_cotas_por_g_635' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuadradosMagicos3x3.Nivel3.motor2_cota_universal_g_y_caso_F1_635' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.motor3_optimalidad_constantes_225_50625_625_635' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.motor4_necesidad_hipotesis_G2_lt_P_635' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.teorema_635_maestro_acotamiento_50625' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

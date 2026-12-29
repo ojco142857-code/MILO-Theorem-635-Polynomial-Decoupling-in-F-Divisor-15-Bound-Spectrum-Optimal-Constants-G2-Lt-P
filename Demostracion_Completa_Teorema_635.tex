@@ -1,0 +1,236 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+
+\title{\textbf{Demostración completa del Teorema \#635 de MILO (\texttt{acotamiento\_50625\_y\_625\_c2})}\\[0.4em]
+\large Desacoplamiento polinomial en $F$, espectro de cotas por divisores de 15, optimalidad de constantes y necesidad de $G^2 < P$}
+\author{Guillermo Antonio Rojas Avilés\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{28 de diciembre de 2026 (Honda, Tolima)}
+
+\begin{document}
+\maketitle
+
+\section{Introducción y alcance del resultado}
+
+Este documento desarrolla la demostración completa, rigurosa y autocontenida del \textbf{Teorema \#635} del Índice Maestro de MILO (\path{acotamiento_50625_y_625_c2}), procedente de \path{FORMAL_N3/AuditoriaSeccion8_17.lean} (Sección~8.17, líneas~207--273), junto con sus cuatro motores estructurales y su Teorema Maestro verificados en Lean~4.36.0 + Mathlib y contrastados en aritmética exacta con SymPy.
+
+En el problema $9/9$ estrictamente positivo ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, nueve cuadrados distintos y primitivos con las ocho sumas mágicas iguales), los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) están cerrados en MILO. En el nivel $N_3$ ($\omega(E) = 3$), la Sección~8.17 mejora la constante universal del régimen $c = 2$ de $17$ a $15$, estableciendo la desigualdad entera acoplada $g^2 P^2 < 225 F^4 G^3$ ($225 = 15^2$) junto con la cota cuadrática $G^2 < P$.
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema \#635 y sus motores.}
+Sean $F, G, P, g \in \mathbb{Z}$ con $0 < F$, $0 < G$, $0 < P$, $0 < g$, $G^2 < P$ y $g^2 P^2 < 225 F^4 G^3$. Entonces:
+\begin{enumerate}
+\item \textbf{Teorema \#635 (\texttt{acotamiento\_50625\_y\_625\_c2}):}
+\[
+g^2 G < 225 F^4, \qquad g^4 P < 50\,625 F^8, \qquad (3 \le g \implies P < 625 F^8).
+\]
+\item \textbf{Motor~1 (\texttt{motor1\_espectro\_cotas\_por\_g\_635}):} Jerarquía completa por divisores de $15$:
+\begin{align*}
+3 \le g &\implies G < 25 F^4 \;\land\; P < 625 F^8,\\
+5 \le g &\implies G < 9 F^4 \;\land\; P < 81 F^8,\\
+15 \le g &\implies G < F^4 \;\land\; P < F^8.
+\end{align*}
+\item \textbf{Motor~2 (\texttt{motor2\_cota\_universal\_g\_y\_caso\_F1\_635}):} Cota universal $g < 15 F^2$; en particular, si $F = 1$, entonces $g \le 14$, $G \le 224$, $P \le 50\,624$ y (para $3 \le g$) $P \le 624$.
+\item \textbf{Motor~3 (\texttt{motor3\_optimalidad\_constantes\_225\_50625\_625\_635}):} Optimalidad aritmética estricta de $225$, $50\,625$ y $625$ con testigos enteros explícitos que descartan $224$, $50\,624$ y $624$.
+\item \textbf{Motor~4 (\texttt{motor4\_necesidad\_hipotesis\_G2\_lt\_P\_635}):} Necesidad estricta de $G^2 < P$ mediante el testigo $(F, G, P, g) = (1, 1\,000, 100\,000, 1)$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitación honesta del alcance.}
+Este resultado desacopla incondicionalmente $G$ y $P$ en función de $F$ y $g$ dentro del régimen $c = 2$ de $N_3$. No cierra por sí solo los casos con $F$ arbitrariamente grande, ni los restantes puentes de $N_3$, ni el problema $9/9$ para centros con $\omega(E) \ge 4$.
+
+\section{Paso 1: Demostración de la primera cota $g^2 G < 225 F^4$}
+
+Partimos de las hipótesis $0 < F, G, P, g$, $G^2 < P$ y $g^2 P^2 < 225 F^4 G^3$.
+\begin{enumerate}
+\item Como $0 < G^2 < P$, la multiplicación estricta de desigualdades positivas entrega
+\[
+G^4 = G^2 \cdot G^2 < P \cdot P = P^2.
+\]
+\item Como $g > 0$, se tiene $g^2 > 0$. Multiplicando $G^4 < P^2$ a la izquierda por $g^2$:
+\[
+g^2 G^4 < g^2 P^2.
+\]
+\item Por transitividad con la hipótesis $g^2 P^2 < 225 F^4 G^3$:
+\[
+g^2 G^4 < 225 F^4 G^3.
+\]
+\item Reagrupando en $\mathbb{Z}$ como $G^3 (g^2 G) < G^3 (225 F^4)$ y cancelando el factor estrictamente positivo $G^3 > 0$, obtenemos la primera conclusión del Teorema~\#635:
+\begin{equation}
+g^2 G < 225 F^4. \label{eq:paso1_G}
+\end{equation}
+\end{enumerate}
+
+\section{Paso 2: Demostración de la segunda cota $g^4 P < 50\,625 F^8$ y de $3 \le g \implies P < 625 F^8$}
+
+Para acotar $g^4 P$ sin recurrir a raíces reales, comparamos directamente los cuadrados en $\mathbb{Z}$:
+\begin{enumerate}
+\item Como $0 \le g^2 G < 225 F^4$ por~\eqref{eq:paso1_G}, elevar al cuadrado y luego multiplicar de nuevo por~\eqref{eq:paso1_G} produce sucesivamente:
+\[
+(g^2 G)^2 < (225 F^4)^2 \qquad\text{y}\qquad (g^2 G)^3 < (225 F^4)^3.
+\]
+\item Dado que $g^6 > 0$, multiplicamos $g^2 P^2 < 225 F^4 G^3$ a la izquierda por $g^6$:
+\[
+g^8 P^2 = g^6 (g^2 P^2) < g^6 (225 F^4 G^3) = 225 F^4 (g^2 G)^3.
+\]
+\item Como $225 F^4 > 0$, encadenamos con $(g^2 G)^3 < (225 F^4)^3$:
+\[
+(g^4 P)^2 = g^8 P^2 < 225 F^4 (225 F^4)^3 = 225^4 F^{16} = (50\,625 F^8)^2,
+\]
+usando la identidad exacta $225^2 = 50\,625$.
+\item Supongamos por contradicción que $50\,625 F^8 \le g^4 P$. Como $0 \le 50\,625 F^8$, elevar al cuadrado preservaría la desigualdad: $(50\,625 F^8)^2 \le (g^4 P)^2$, contradiciendo el punto anterior. Concluimos la segunda cota:
+\begin{equation}
+g^4 P < 50\,625 F^8. \label{eq:paso2_P}
+\end{equation}
+\item Finalmente, si $3 \le g$, entonces $9 \le g^2$ y $81 \le g^4$. Al ser $P > 0$, multiplicamos por $P$:
+\[
+81 P \le g^4 P < 50\,625 F^8 = 81 \cdot (625 F^8),
+\]
+de donde $P < 625 F^8$, cerrando completamente el Teorema~\#635. $\square$
+\end{enumerate}
+
+\section{Paso 3: Espectro de cotas por divisores de 15 (Motor 1) y cota universal sobre $g$ (Motor 2)}
+
+\noindent\textbf{Motor 1 (Jerarquía por divisores de $15$).}
+Como $225 = 15^2 = 3^2 \cdot 5^2$ y $50\,625 = 15^4 = 3^4 \cdot 5^4$, para cada divisor $d \in \{1, 3, 5, 15\}$ de $15$ la condición $d \le g$ implica $d^2 \le g^2$ y $d^4 \le g^4$, lo cual convierte~\eqref{eq:paso1_G} y~\eqref{eq:paso2_P} en:
+\[
+G < \left(\frac{15}{d}\right)^2 F^4, \qquad P < \left(\frac{15}{d}\right)^4 F^8.
+\]
+
+\begin{center}
+\tablacaption{Tabla 1: Jerarquía exacta de cotas sobre $G$ y $P$ según los umbrales divisores de $15$.}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{c c c c c}
+\hline
+Umbral sobre $g$ & Cota sobre $g^2$ & Cota sobre $g^4$ & Cota sobre $G$ & Cota sobre $P$ \\
+\hline
+$g \ge 1$  & $g^2 \ge 1$   & $g^4 \ge 1$       & $G < 225 F^4$ & $P < 50\,625 F^8$ \\
+$g \ge 3$  & $g^2 \ge 9$   & $g^4 \ge 81$      & $G < 25 F^4$  & $P < 625 F^8$ \\
+$g \ge 5$  & $g^2 \ge 25$  & $g^4 \ge 625$     & $G < 9 F^4$   & $P < 81 F^8$ \\
+$g \ge 15$ & $g^2 \ge 225$ & $g^4 \ge 50\,625$ & $G < F^4$     & $P < F^8$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Motor 2 (Cota universal $g < 15 F^2$ y caso base $F = 1$).}
+Como $G \in \mathbb{Z}_{>0}$, se cumple $1 \le G$, de modo que $g^2 \le g^2 G < 225 F^4 = (15 F^2)^2$. Si fuera $15 F^2 \le g$, elevar al cuadrado daría $(15 F^2)^2 \le g^2$, contradicción; luego $g < 15 F^2$. Cuando $F = 1$, como $g \ge 1$ implica $1 \le g^2$ y $1 \le g^4$, las cotas anteriores se reducen exactamente a
+\[
+g \le 14, \qquad G \le 224, \qquad P \le 50\,624, \qquad (3 \le g \implies P \le 624).
+\]
+
+\noindent\textbf{Ganancia cuantitativa del paso de constante $17 \to 15$ en la Sección~8.17.}
+En la arquitectura previa del régimen $c = 2$ con constante universal $17$ ($g^2 P^2 < 289 F^4 G^3$), el mismo mecanismo algebraico de los Pasos~1 y~2 entregaba $g^2 G < 289 F^4$, $g^4 P < 83\,521 F^8$ ($17^4 = 83\,521$) y, para $g \ge 3$, $P < 1\,032 F^8$. La reducción entera $17 \to 15$ de la Sección~8.17 produce un recorte inmediato del $22{,}1\,\%$ en la cota de $G$ ($289 \to 225$) y del $39{,}4\,\%$ en la cota de $P$ ($83\,521 \to 50\,625$ y $1\,032 \to 625$), además de incorporar los divisores $3$ y $5$ en la jerarquía exacta de la Tabla~1.
+
+\section{Paso 4: Optimalidad de constantes (Motor 3) y necesidad de $G^2 < P$ (Motor 4)}
+
+\noindent\textbf{Motor 3 (Optimalidad estricta de $225$, $50\,625$ y $625$).}
+Mostramos mediante verificación aritmética explícita que ningún entero menor puede sustituir a las constantes $225$, $50\,625$ ni $625$:
+\begin{itemize}
+\item \textbf{Optimalidad de $225$:} Tomando $(F, g, G, P) = (1, 1, 224, 50\,287)$, se verifican:
+\begin{align*}
+G^2 &= 224^2 = 50\,176 < 50\,287 = P,\\
+g^2 P^2 &= 50\,287^2 = 2\,528\,782\,369 < 2\,528\,870\,400 = 225 \cdot 1^4 \cdot 224^3,\\
+g^2 G &= 224 = 224 F^4 \not< 224 F^4.
+\end{align*}
+\item \textbf{Optimalidad de $50\,625$:} Tomando $(F, g, G, P) = (10, 1, 2\,249\,999, 5\,062\,496\,625\,000)$, se verifican:
+\begin{align*}
+G^2 &= 5\,062\,495\,500\,001 < 5\,062\,496\,625\,000 = P,\\
+g^2 P^2 &< 225 \cdot 10^4 \cdot 2\,249\,999^3,\\
+g^4 P &= 5\,062\,496\,625\,000 > 5\,062\,400\,000\,000 = 50\,624 \cdot 10^8 = 50\,624 F^8.
+\end{align*}
+\item \textbf{Optimalidad de $625$ (para $g \ge 3$):} Tomando $F = 10$, $g = 3$, $G = 249\,999$ y $P = 62\,499\,625\,000$, se cumplen $3 \le g$ y:
+\begin{align*}
+G^2 &= 62\,499\,500\,001 < 62\,499\,625\,000 = P,\\
+3^2 P^2 &< 225 \cdot 10^4 \cdot 249\,999^3,\\
+P &= 62\,499\,625\,000 > 62\,400\,000\,000 = 624 \cdot 10^8 = 624 F^8.
+\end{align*}
+\end{itemize}
+
+\begin{center}
+\tablacaption{Tabla 2: Evaluación explícita de las cotas del Teorema \#635 para valores pequeños de $F$.}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{r r r r r}
+\hline
+$F$ & $15 F^2$ (cota $g$) & $225 F^4$ (cota $g^2 G$) & $50\,625 F^8$ (cota $g^4 P$) & $625 F^8$ (cota $P$, $g \ge 3$) \\
+\hline
+1 & 15  & 225       & 50\,625              & 625 \\
+2 & 60  & 3\,600    & 12\,960\,000         & 160\,000 \\
+3 & 135 & 18\,225   & 332\,150\,625        & 4\,100\,625 \\
+5 & 375 & 140\,625  & 19\,775\,390\,625    & 244\,140\,625 \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\tablacaption{Tabla 3: Resumen de los testigos exactos de optimalidad y necesidad verificados en Lean~4 y SymPy.}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l r r r r l}
+\hline
+Propiedad probada & $F$ & $g$ & $G$ & $P$ & Desigualdad crítica \\
+\hline
+Optimalidad de $225$     & $1$  & $1$ & $224$        & $50\,287$             & $g^2 G = 224 F^4$ \\
+Optimalidad de $50\,625$ & $10$ & $1$ & $2\,249\,999$ & $5\,062\,496\,625\,000$ & $g^4 P > 50\,624 F^8$ \\
+Optimalidad de $625$     & $10$ & $3$ & $249\,999$    & $62\,499\,625\,000$   & $P > 624 F^8$ \\
+Necesidad de $G^2 < P$   & $1$  & $1$ & $1\,000$     & $100\,000$            & $G^2 \not< P$, fallan ambas cotas \\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Motor 4 (Necesidad estricta de $G^2 < P$).}
+Suprimiendo únicamente $G^2 < P$, consideremos $(F, G, P, g) = (1, 1\,000, 100\,000, 1)$. Se cumplen $F, G, P, g > 0$ y
+\[
+g^2 P^2 = 10^{10} < 225 \cdot 10^9 = 225 F^4 G^3,
+\]
+pero $G^2 = 10^6 \not< 10^5 = P$, y fallan ambas cotas del Teorema~\#635: $g^2 G = 1\,000 \not< 225 F^4$ y $g^4 P = 100\,000 \not< 50\,625 F^8$.
+
+\section{Paso 5: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete autocontenido compila en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}, \texttt{LEAN\_ACTIVOS: 0}) bajo \texttt{leanprover/lean4:v4.36.0} con \texttt{EXIT\_CODE\_1 = 0} y \texttt{EXIT\_CODE\_2 = 0}, cero advertencias, cero \texttt{sorry}, cero \texttt{sorryAx}, sin \texttt{native\_decide} y exclusivamente axiomas estándar:
+\begin{itemize}
+\item \path{Teorema635Acotamiento50625.lean}: extracto puro del Teorema~\#635.
+\item \path{Teorema635Acotamiento50625Verificado.lean}: cuatro motores y Teorema Maestro.
+\end{itemize}
+
+\begin{center}
+\tablacaption{Tabla 4: Declaraciones certificadas con \texttt{\#print axioms} en Lean~4.36.0 + Mathlib.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{6.5cm} p{4.4cm} p{4.2cm}}
+\hline
+Declaración & Rol en la demostración & Axiomas reportados \\
+\hline
+\path{acotamiento_50625_y_625_c2} & Teorema \#635 (Pasos~1--2) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{motor1_espectro_cotas_por_g_635} & Paso~3 ($g \ge 3, 5, 15$) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{motor2_cota_universal_g_y_caso_F1_635} & Paso~3 ($g < 15 F^2$ y $F = 1$) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{motor3_optimalidad_constantes_225_50625_625_635} & Paso~4 (optimalidad) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{motor4_necesidad_hipotesis_G2_lt_P_635} & Paso~4 (necesidad $G^2 < P$) & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\path{teorema_635_maestro_acotamiento_50625} & Conjunción maestra & \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} \\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Cierre de alcance.}
+Queda formalmente certificado el desacoplamiento polinomial de constantes $225$, $50\,625$ y $625$, su jerarquía completa por divisores de $15$, su optimalidad estricta y la necesidad de $G^2 < P$. El cierre global de $N_3$ y la resolución de $9/9$ con $\omega(E) \ge 4$ permanecen abiertos en el proyecto MILO.
+
+\end{document}

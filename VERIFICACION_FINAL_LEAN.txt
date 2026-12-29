@@ -1,0 +1,38 @@
+================================================================================
+VERIFICACION FINAL EN LEAN 4.36.0 + MATHLIB — TEOREMA #635 DE MILO
+================================================================================
+Teorema      : #635 del Indice Maestro de MILO (acotamiento_50625_y_625_c2)
+Namespace    : CuadradosMagicos3x3.Nivel3
+Fuente MILO  : FORMAL_N3/AuditoriaSeccion8_17.lean (Seccion 8.17, lineas 207-273)
+Carpeta      : 127_Teorema_635_Acotamiento_50625_C2
+Fecha local  : 2026-12-28 (Honda, Tolima, Colombia)
+Toolchain    : leanprover/lean4:v4.36.0
+Ejecucion    : Serie estricta (LEAN_NUM_THREADS=1, -j 1, LEAN_ACTIVOS: 0)
+
+RESULTADOS DE COMPILACION
+-------------------------
+- Teorema635Acotamiento50625.lean           : EXIT_CODE_1 = 0 (0 warnings, 0 sorry)
+- Teorema635Acotamiento50625Verificado.lean : EXIT_CODE_2 = 0 (0 warnings, 0 sorry)
+- Uso de sorry / sorryAx                    : 0
+- Uso de native_decide / ofReduceBool       : 0
+
+AXIOMAS REPORTADOS (#print axioms)
+----------------------------------
+- acotamiento_50625_y_625_c2                      : [propext, Classical.choice, Quot.sound]
+- motor1_espectro_cotas_por_g_635                 : [propext, Classical.choice, Quot.sound]
+- motor2_cota_universal_g_y_caso_F1_635           : [propext, Classical.choice, Quot.sound]
+- motor3_optimalidad_constantes_225_50625_625_635 : [propext, Classical.choice, Quot.sound]
+- motor4_necesidad_hipotesis_G2_lt_P_635          : [propext, Classical.choice, Quot.sound]
+- teorema_635_maestro_acotamiento_50625           : [propext, Classical.choice, Quot.sound]
+
+VERIFICACION INDEPENDIENTE EN SYMPY
+-----------------------------------
+- Identidades exactas: 15^2 = 225, 15^4 = 50625 = 81 * 625.
+- Optimalidad de 225   : F=1, g=1, G=224, P=50287 => G^2 < P, g^2*P^2 < 225*F^4*G^3, g^2*G = 224*F^4.
+- Optimalidad de 50625 : F=10, g=1, G=2249999, P=5062496625000 => g^4*P > 50624*F^8.
+- Optimalidad de 625   : F=10, g=3, G=249999, P=62499625000 => P > 624*F^8.
+- Necesidad de G^2 < P : F=1, G=1000, P=100000, g=1 => g^2*P^2 < 225*F^4*G^3 pero
+                         g^2*G = 1000 >= 225 y g^4*P = 100000 >= 50625.
+
+DICTAMEN FINAL: VERIFICADO Y CONFORME AL ESTANDAR MILO.
+================================================================================
